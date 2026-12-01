@@ -1,0 +1,161 @@
+%% fig_checkout_funnel.tex -- Figure 3: Checkout funnel
+%% Two sub-panels: (a) cumulative step reach rate, (b) conditional success
+%% Emoji storefront, vision=off for comparability
+%% Source: experiments/gen_phase3_figure_data_v2.py, corrected 360-trial
+%% corpus (n=15/model; 16/24 cells single-commit, 8/24 mix a minor share of
+%% an adjacent commit), max_checkout_step-derived
+%% (monotonic; the per-step boolean fields are not and are not used here).
+%% Error bands: 95% Wilson CI per step per model (n=15)
+%% GPT-4.1-mini excluded from both panels (as in the original design);
+%% panel (b) pools the same five plotted models, n=75.
+
+\providecolor{cGPT54}{HTML}{1B7837}
+\providecolor{cGemFlash}{HTML}{762A83}
+\providecolor{cGem31Pro}{HTML}{E66101}
+\providecolor{cHaiku}{HTML}{2166AC}
+\providecolor{cSonnet}{HTML}{D6604D}
+\providecolor{cAllModels}{HTML}{4D4D4D}
+
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=2 by 1,
+    horizontal sep=0.85cm,
+  },
+  width=0.46\textwidth,
+  height=5.8cm,
+  xlabel={Checkout Step},
+  xmin=0.5, xmax=8.5,
+  xtick={1,2,3,4,5,6,7,8},
+  xticklabels={Search, Browse, View, Cart, Check, Ship, Pay, Order},
+  x tick label style={rotate=30, anchor=east, font=\scriptsize},
+  ymin=0, ymax=110,
+  ytick={0,20,40,60,80,100},
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+  ymajorgrids=true,
+  grid style={dashed,gray!30},
+  axis line style={black!65},
+  tick style={black!65},
+  every axis/.append style={mark size=2.1pt},
+  legend style={
+    font=\scriptsize,
+    draw=black!30,
+    fill=white,
+    legend columns=5,
+    column sep=7pt,
+    /tikz/every even column/.append style={column sep=8pt}
+  },
+  legend image code/.code={
+    \draw[mark repeat=2, mark phase=2, #1]
+      plot coordinates {(0cm,0cm) (0.30cm,0cm) (0.60cm,0cm)};
+  },
+  every axis title/.style={font=\small\bfseries, at={(0.5,1.04)}, anchor=south},
+  clip=false,
+]
+
+%% -- PANEL (a): Cumulative % reaching each step --------------------------
+\nextgroupplot[
+  title={(a) Cumulative step reach rate},
+  ylabel={\% reaching step},
+]
+
+%% GPT-5.4 (vision=off, emoji, n=15)
+\addplot[name path=upper_GPT, draw=none, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,80.2)(5,80.2)(6,80.2)(7,80.2)(8,80.2)
+};
+\addplot[name path=lower_GPT, draw=none, forget plot] coordinates {
+  (1,79.6)(2,79.6)(3,79.6)(4,35.7)(5,35.7)(6,35.7)(7,35.7)(8,35.7)
+};
+\addplot[fill=cGPT54!20, fill opacity=0.22, draw=none, forget plot]
+  fill between[of=upper_GPT and lower_GPT];
+
+\addplot+[color=cGPT54, mark=square*, thick, line width=1.05pt, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,60)(5,60)(6,60)(7,60)(8,60)
+};
+
+%% Gemini-3-Flash (vision=off, emoji, n=15)
+\addplot[name path=upper_GF, draw=none, forget plot] coordinates {
+  (1,100)(2,100)(3,98.8)(4,98.8)(5,98.8)(6,96.3)(7,84.8)(8,45.2)
+};
+\addplot[name path=lower_GF, draw=none, forget plot] coordinates {
+  (1,79.6)(2,79.6)(3,70.2)(4,70.2)(5,70.2)(6,62.1)(7,41.7)(8,7)
+};
+\addplot[fill=cGemFlash!20, fill opacity=0.22, draw=none, forget plot]
+  fill between[of=upper_GF and lower_GF];
+
+\addplot+[color=cGemFlash, mark=triangle*, thick, line width=1.05pt, forget plot] coordinates {
+  (1,100)(2,100)(3,93.3)(4,93.3)(5,93.3)(6,86.7)(7,66.7)(8,20)
+};
+
+%% Gemini-3.1-Pro (vision=off, emoji, n=15)
+\addplot[name path=upper_G31P, draw=none, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,100)(5,100)(6,100)(7,100)(8,52)
+};
+\addplot[name path=lower_G31P, draw=none, forget plot] coordinates {
+  (1,79.6)(2,79.6)(3,79.6)(4,79.6)(5,79.6)(6,79.6)(7,79.6)(8,10.9)
+};
+\addplot[fill=cGem31Pro!20, fill opacity=0.22, draw=none, forget plot]
+  fill between[of=upper_G31P and lower_G31P];
+
+\addplot+[color=cGem31Pro, mark=diamond*, thick, line width=1.05pt, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,100)(5,100)(6,100)(7,100)(8,26.7)
+};
+
+%% Haiku-4.5 (vision=off, emoji, n=15)
+\addplot[name path=upper_HAI, draw=none, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,100)(5,100)(6,100)(7,64.3)(8,58.3)
+};
+\addplot[name path=lower_HAI, draw=none, forget plot] coordinates {
+  (1,79.6)(2,79.6)(3,79.6)(4,79.6)(5,79.6)(6,79.6)(7,19.8)(8,15.2)
+};
+\addplot[fill=cHaiku!20, fill opacity=0.22, draw=none, forget plot]
+  fill between[of=upper_HAI and lower_HAI];
+
+\addplot+[color=cHaiku, mark=*, thick, line width=1.05pt, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,100)(5,100)(6,100)(7,40)(8,33.3)
+};
+
+%% Sonnet-4 (vision=off, emoji, n=15)
+\addplot[name path=upper_SON, draw=none, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,98.8)(5,98.8)(6,98.8)(7,98.8)(8,98.8)
+};
+\addplot[name path=lower_SON, draw=none, forget plot] coordinates {
+  (1,79.6)(2,79.6)(3,79.6)(4,70.2)(5,70.2)(6,70.2)(7,70.2)(8,70.2)
+};
+\addplot[fill=cSonnet!20, fill opacity=0.22, draw=none, forget plot]
+  fill between[of=upper_SON and lower_SON];
+
+\addplot+[color=cSonnet, mark=pentagon*, thick, line width=1.05pt, dashed, forget plot] coordinates {
+  (1,100)(2,100)(3,100)(4,93.3)(5,93.3)(6,93.3)(7,93.3)(8,93.3)
+};
+
+%% -- PANEL (b): Conditional step success --------------------------------
+%% P(complete step N | reached step N)
+%% Five plotted models combined (emoji, vision=off, n=75)
+\nextgroupplot[
+  title={(b) Conditional step success (all models)},
+  ylabel={\% succeeding},
+]
+
+\addplot+[color=cAllModels, mark=*, thick, line width=1.6pt] coordinates {
+  (1,100)(2,100)(3,98.7)(4,90.5)(5,100)(6,98.5)(7,81.8)(8,64.8)
+};
+%% Reference line at 100%
+\addplot+[dashed, gray!65, no marks, line width=0.8pt, forget plot] coordinates {(0.5,100)(8.5,100)};
+
+%% Annotate the major drop-offs
+\node[font=\scriptsize\bfseries, text=cSonnet, anchor=north] at (axis cs:7, 79) {81.8\%};
+\node[font=\scriptsize\bfseries, text=cSonnet, anchor=north] at (axis cs:8, 62) {64.8\%};
+
+\end{groupplot}
+
+%% Shared legend
+\node[font=\scriptsize] at ($(group c1r1.south)!0.5!(group c2r1.south)+(0,-1.45cm)$)
+  {\textcolor{cGPT54}{GPT-5.4}\quad
+   \textcolor{cGemFlash}{Gemini-3-Flash}\quad
+   \textcolor{cGem31Pro}{Gemini-3.1-Pro}\quad
+   \textcolor{cHaiku}{Haiku-4.5}\quad
+   \textcolor{cSonnet}{Sonnet-4}};
+
+\end{tikzpicture}

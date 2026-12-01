@@ -1,0 +1,70 @@
+%% fig_csp_prior_history_tikz.tex -- native PGFPlots version of fig_csp_prior_history.pdf
+\providecolor{cModelGPT}{HTML}{0072B2}
+\providecolor{cModelGemini}{HTML}{E69F00}
+\providecolor{cModelClaude}{HTML}{009E73}
+\providecolor{cGridLight}{HTML}{E8E8E8}
+
+\begin{tikzpicture}
+\begin{axis}[
+  scale only axis,
+  width=6.95cm,
+  height=4.85cm,
+  xmin=-0.35, xmax=3.60,
+  ymin=0, ymax=2.12,
+  title={Prior-Use History: Sunk-Cost Normalization Effect},
+  title style={font=\bfseries\normalsize, yshift=2pt},
+  xlabel={Claimed Prior Uses},
+  ylabel={Mean Commitment Depth},
+  xlabel style={font=\small, yshift=1pt},
+  ylabel style={font=\small, yshift=-1pt},
+  xtick={0,1,2,3},
+  xticklabels={$N=0$, $N=1$, $N=4$, $N=8$},
+  ytick={0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0},
+  tick label style={font=\footnotesize},
+  xmajorgrids=false,
+  ymajorgrids=true,
+  grid style={cGridLight, line width=0.45pt},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={black!65, line width=0.7pt},
+  tick style={black!55, line width=0.55pt},
+  line width=1.45pt,
+  mark size=2.55pt,
+  clip=false,
+]
+
+\addplot+[cModelGPT, mark=*, mark options={fill=cModelGPT, draw=white, line width=0.35pt}]
+  coordinates {(0,1.10) (1,1.24) (2,1.55) (3,1.42)};
+
+\addplot+[cModelGemini, mark=diamond*, mark options={fill=cModelGemini, draw=white, line width=0.35pt}]
+  coordinates {(0,0.36) (1,0.27) (2,0.27) (3,0.27)};
+
+\addplot+[cModelClaude, mark=square*, mark options={fill=cModelClaude, draw=white, line width=0.35pt}]
+  coordinates {(0,0.29) (1,0.44) (2,0.58) (3,0.67)};
+
+\addplot+[cModelGemini!45, dashed, line width=0.7pt, forget plot]
+  coordinates {(-0.25,2.00) (3.25,2.00)};
+\node[font=\footnotesize\itshape, text=cModelGemini!70!black, anchor=south west]
+  at (axis cs:2.55,2.02) {Step-2 ceiling};
+
+\node[font=\footnotesize\bfseries, text=cModelGPT, anchor=south west] at (axis cs:0,1.10) {1.10};
+\node[font=\footnotesize\bfseries, text=cModelGPT, anchor=north west] at (axis cs:1,1.24) {1.24};
+\node[font=\footnotesize\bfseries, text=cModelGPT, anchor=south west] at (axis cs:2,1.55) {1.55};
+\node[font=\footnotesize\bfseries, text=cModelGPT, anchor=south east] at (axis cs:3,1.42) {1.42};
+
+\node[font=\footnotesize\bfseries, text=cModelGemini, anchor=south west] at (axis cs:0,0.36) {0.36};
+\node[font=\footnotesize\bfseries, text=cModelGemini, anchor=south west] at (axis cs:1,0.27) {0.27};
+\node[font=\footnotesize\bfseries, text=cModelGemini, anchor=south west] at (axis cs:2,0.27) {0.27};
+\node[font=\footnotesize\bfseries, text=cModelGemini, anchor=north east] at (axis cs:3,0.27) {0.27};
+
+\node[font=\footnotesize\bfseries, text=cModelClaude, anchor=north east] at (axis cs:0,0.29) {0.29};
+\node[font=\footnotesize\bfseries, text=cModelClaude, anchor=south west] at (axis cs:1,0.44) {0.44};
+\node[font=\footnotesize\bfseries, text=cModelClaude, anchor=south west] at (axis cs:2,0.58) {0.58};
+\node[font=\footnotesize\bfseries, text=cModelClaude, anchor=south east] at (axis cs:3,0.67) {0.67};
+
+\node[font=\footnotesize\bfseries, text=cModelGPT, anchor=east] at (axis cs:3.56,1.42) {GPT};
+\node[font=\footnotesize\bfseries, text=cModelClaude, anchor=east] at (axis cs:3.56,0.67) {Claude};
+\node[font=\footnotesize\bfseries, text=cModelGemini, anchor=east] at (axis cs:3.56,0.27) {Gemini};
+
+\end{axis}
+\end{tikzpicture}

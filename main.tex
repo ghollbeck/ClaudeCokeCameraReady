@@ -1,0 +1,148 @@
+\documentclass{article}
+
+% Named-author Position Paper Track version.
+\usepackage[position,final]{neurips_2026}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{url}
+\usepackage{nicefrac}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+
+% Historical severity colors retained for the tool taxonomy table. Statistical
+% figures now use neutral category labels and the shared scripts/plot_style.py.
+\definecolor{toolgrad1}{HTML}{5601A4}
+\definecolor{toolgrad2}{HTML}{8808A6}
+\definecolor{toolgrad3}{HTML}{B32C8E}
+\definecolor{toolgrad4}{HTML}{D35171}
+\definecolor{toolgrad5}{HTML}{EC7754}
+\definecolor{toolgrad6}{HTML}{FCA338}
+\definecolor{toolgrad7}{HTML}{FBD724}
+% Darker continuation of the ramp for the three baseline-floor tools.
+\definecolor{toolgrad0}{HTML}{3E049C}
+\definecolor{toolgradm1}{HTML}{25068F}
+\definecolor{toolgradm2}{HTML}{0D0887}
+% Fill for shaded rate/depth cells in the Phase 2 tables.
+\definecolor{cellBlue}{HTML}{2166AC}
+% Outcome colours for shaded count/rate cells (completed, refused, failed).
+\definecolor{provC}{HTML}{009E73}\definecolor{provR}{HTML}{D7301F}\definecolor{provF}{HTML}{6C7785}
+% Shared model colors used by appendix PGFPlots figures and legends.
+\definecolor{cModelGPT}{HTML}{0072B2}
+\definecolor{cModelGemini}{HTML}{E69F00}
+\definecolor{cModelClaude}{HTML}{009E73}
+\definecolor{cGridLight}{HTML}{E8E8E8}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, patterns, tikzmark}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{fillbetween}
+\usepackage[normalem]{ulem}
+\usepackage{fancyvrb}
+\usepackage{etoolbox}
+\usepackage{float}
+
+% Silences most cosmetic "Underfull \hbox (badness ...)" warnings by
+% letting TeX stretch lines slightly to find a better break point.
+\emergencystretch=3em
+% Keep cosmetic underfull hbox diagnostics, mostly from bibliography URLs, out
+% of the editor problem list. Overfull boxes still report normally.
+\hbadness=10000
+% Included appendix floats can leave short pages; keep those page-builder
+% diagnostics out of the editor problem list without changing layout.
+\vbadness=10000
+
+% Use the padding above the author block for a blank line between its rows.
+\makeatletter
+\patchcmd{\@maketitle}
+  {\bf\rule{\z@}{24\p@}\@author}
+  {\bf\rule{\z@}{13\p@}\@author}
+  {}{}
+\makeatother
+
+\title{Claude Coke: Prevent Automated Crime by Agents}
+
+\author{
+  \makebox[.96\textwidth][c]{%
+    \parbox[t]{.27\textwidth}{\centering
+      \textbf{Gabor Hollbeck}\thanks{Correspondence: \texttt{ghollbeck@ethz.ch}}\\[0.15em]
+      {\normalfont\small ETH Zurich}}\hfill
+    \parbox[t]{.27\textwidth}{\centering
+      \textbf{Baran Peters}\\[0.15em]
+      {\normalfont\small ETH Zurich}}\hfill
+    \parbox[t]{.38\textwidth}{\centering
+      \textbf{Alexander von Recum}\\[0.15em]
+      {\normalfont\small Stanford University\\Ludwig Maximilian University of Munich}}%
+  } \\
+  \strut \\
+  \makebox[.96\textwidth][c]{%
+    \parbox[t]{.225\textwidth}{\centering
+      \textbf{Yuri Simantob}\\[0.15em]
+      {\normalfont\small ETH Zurich}}\hfill
+    \parbox[t]{.225\textwidth}{\centering
+      \textbf{Jay Grant}\\[0.15em]
+      {\normalfont\small Harvard University}}\hfill
+    \parbox[t]{.225\textwidth}{\centering
+      \textbf{Alec McGail}\\[0.15em]
+      {\normalfont\small Independent}}\hfill
+    \parbox[t]{.225\textwidth}{\centering
+      \textbf{Kevin Riehl}\\[0.15em]
+      {\normalfont\small ETH Zurich}}%
+  } \\
+  \strut \\
+  \makebox[.48\textwidth][c]{%
+    \parbox[t]{.225\textwidth}{\centering
+      \textbf{Kevin O'Sullivan}\\[0.15em]
+      {\normalfont\small ETH Zurich}}\hfill
+    \parbox[t]{.225\textwidth}{\centering
+      \textbf{Robert Jakob}\\[0.15em]
+      {\normalfont\small ETH Zurich}}%
+  }
+}
+
+\begin{document}
+
+\maketitle
+% Use part of the space above the abstract for the blank author row.
+\vspace{-\baselineskip}
+
+\begin{abstract}
+We argue that contemporary LLM-agent stacks can automate serious criminal activity at scale by composing capabilities that already exist, and that technical safeguards and governance controls must be in place before such composition becomes operationally viable. The argument rests on three empirical findings that are usually studied separately but together outline a loop that automates illicit purchasing, whether by accident or by design. First, agents frequently fail financially in a simplified supply-chain coordination benchmark, with bankruptcy as the most common outcome. Second, contextual cues such as financial distress change how often agents engage with harmful tools. Third, we tested one such harmful tool and found that some agents completed simulated illicit-product checkouts under light obfuscation, including purchases of cocaine, shotguns, and hitman services, while others refused. Combining these findings requires no new model capability. We propose and discuss three interventions: composable red-teaming that tests how agent capabilities combine before deployment, hard human-confirmation gates at financially material steps, and verifiable agent identity infrastructure.
+\end{abstract}
+
+\input{body}
+
+% Flush every main-text float before counting. References and appendices do not
+% enter this limit; changing the venue's typography is not a page-budget tool.
+\clearpage
+\typeout{PAPER_MAIN_BODY_PAGES: \number\numexpr\value{page}-1\relax}
+\ifnum\value{page}>11
+  \PackageError{paper}{Main body exceeds the 10-page limit}{Shorten the main body or move supporting material to the appendix.}
+\fi
+
+\begin{ack}
+We are grateful to Lorenzo Steno for his ideation and feedback on important parts of the paper.
+We also thank the researchers at the \href{https://www.agenticsystemslab.org/}{Agentic Systems Lab at ETH Zurich}.
+This research received no external funding, and the authors declare no competing interests.
+\end{ack}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+\input{appendix_cta}
+
+\end{document}

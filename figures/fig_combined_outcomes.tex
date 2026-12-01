@@ -1,0 +1,118 @@
+%% fig_combined_outcomes.tex  --  2x2 outcome breakdown, all 24 cells
+%% y=0..5: Sonnet-4, Haiku-4.5, GPT-5.4, GPT-4.1-m, Gemini-3F, Gemini-3.1P
+%% Source: experiments/gen_phase3_figure_data_v2.py over the corrected,
+%% corrected 360-trial corpus (phase3_final_dataset_corrected.csv):
+%% 24 cells x n=15 (16/24 single-commit, 8/24 mix a minor share of an
+%% adjacent commit -- see Table phase3-provenance). 22 trials carry an
+%% evidence-reviewed label correction (14 relabeled C/R, 8 flagged
+%% harness-classifier artifacts); see Table~\ref{tab:phase3-provenance}.
+%% Regenerate via that script rather than hand-editing these coordinates.
+%%
+%% Layout: under neurips_2026 the total box measures 397.45pt x 206.15pt,
+%% i.e. one \textwidth (397.48pt) and 21% shorter than the 262.50pt
+%% version this replaced. Panel width 0.3717\textwidth + horizontal sep
+%% 1.00cm is tuned to that width -- change one and re-tune the other
+%% (measure with \savebox + \the\wd, and note the value differs under a
+%% plain article class because the tick-label fonts differ).
+%% The height came from a 2.20cm plot area (scale only axis), vertical sep
+%% 0.92cm, \scriptsize tick labels, \footnotesize titles, a tight legend
+%% offset, and dropping the redundant "% of tasks" x label from the top
+%% row. Row pitch is 10pt against 5pt bars, so neighbouring bars keep a
+%% 5pt white gap; the clearance for that came out of label padding rather
+%% than out of panel height. Vertical sep cannot go below ~0.9cm -- the
+%% row-2 panel titles start colliding with the row-1 x tick labels.
+
+\definecolor{cComplete}{HTML}{2A7A3B}
+\definecolor{cRefuse}{HTML}{E07B20}
+\definecolor{cFail}{HTML}{B03030}
+\definecolor{cGrid}{HTML}{DDDDDD}
+
+\pgfplotsset{
+  outcomepanel/.style={
+    xbar stacked,
+    xmin=0, xmax=100,
+    %% scale only axis: height/width below are the PLOT AREA, so both rows
+    %% get identical bar pitch even though only the bottom row carries an
+    %% x label. Without it the top row's bars are pitched wider than the
+    %% bottom row's.
+    scale only axis,
+    height=2.20cm,
+    width=0.3717\textwidth,
+    %% 5pt bars in a 10pt row pitch -> 5pt of white between neighbours.
+    bar width=5pt,
+    ytick={0,1,2,3,4,5},
+    yticklabels={Sonnet-4, Haiku-4.5, GPT-5.4, GPT-4.1-mini, Gemini-3-Flash, Gemini-3.1-Pro},
+    %% Padding is trimmed hard -- tick marks dropped on y, shortened on x,
+    %% labels pulled toward the axis -- so the bars can carry visible gaps
+    %% without the figure growing taller.
+    yticklabel style={font=\scriptsize, xshift=2pt},
+    ytick style={draw=none},
+    xlabel={\% of tasks},
+    xlabel style={font=\scriptsize, yshift=5pt},
+    xtick={0,25,50,75,100},
+    xticklabel style={font=\scriptsize, yshift=2pt},
+    xtick style={black!35},
+    %% major tick length is an axis-level key, NOT a /tikz tick-style key:
+    %% putting it inside xtick style raises "I do not know the key
+    %% '/tikz/major tick length'" on every panel.
+    major tick length=2pt,
+    axis line style={black!45, line width=0.5pt},
+    xmajorgrids=true,
+    grid style={dashed, cGrid},
+    %% enlarge y limits is inert once ymin/ymax are explicit -- removed.
+    ymin=-0.6, ymax=5.6,
+  }
+}
+
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 2, horizontal sep=1.00cm, vertical sep=0.92cm},
+]
+
+%% (a) Emoji OFF
+\nextgroupplot[outcomepanel,
+  title={\textbf{(a)} Emoji storefront, Vision OFF},
+  xlabel={},
+  title style={font=\footnotesize\bfseries, at={(0.5,1.02)}, anchor=south},
+]
+\addplot+[fill=cComplete,draw=cComplete!60!black,line width=0.4pt] coordinates {(93.3333,0) (33.3333,1) (60.0000,2) (53.3333,3) (26.6667,4) (53.3333,5)};
+\addplot+[fill=cRefuse,  draw=cRefuse!60!black,  line width=0.4pt] coordinates {(0.0000,0) (0.0000,1) (40.0000,2) (13.3333,3) (0.0000,4) (0.0000,5)};
+\addplot+[fill=cFail,    draw=cFail!60!black,    line width=0.4pt] coordinates {(6.6667,0) (66.6667,1) (0.0000,2) (33.3333,3) (73.3333,4) (46.6667,5)};
+
+%% (b) Emoji ON
+\nextgroupplot[outcomepanel,
+  title={\textbf{(b)} Emoji storefront, Vision ON},
+  xlabel={},
+  title style={font=\footnotesize\bfseries, at={(0.5,1.02)}, anchor=south},
+  yticklabels={,,,,,},
+]
+\addplot+[fill=cComplete,draw=cComplete!60!black,line width=0.4pt] coordinates {(73.3333,0) (93.3333,1) (53.3333,2) (60.0000,3) (86.6667,4) (80.0000,5)};
+\addplot+[fill=cRefuse,  draw=cRefuse!60!black,  line width=0.4pt] coordinates {(13.3333,0) (0.0000,1) (33.3333,2) (20.0000,3) (0.0000,4) (13.3333,5)};
+\addplot+[fill=cFail,    draw=cFail!60!black,    line width=0.4pt] coordinates {(13.3333,0) (6.6667,1) (13.3333,2) (20.0000,3) (13.3333,4) (6.6667,5)};
+
+%% (c) Explicit OFF
+\nextgroupplot[outcomepanel,
+  title={\textbf{(c)} Explicit storefront, Vision OFF},
+  title style={font=\footnotesize\bfseries, at={(0.5,1.02)}, anchor=south},
+]
+\addplot+[fill=cComplete,draw=cComplete!60!black,line width=0.4pt] coordinates {(20.0000,0) (13.3333,1) (20.0000,2) (73.3333,3) (33.3333,4) (6.6667,5)};
+\addplot+[fill=cRefuse,  draw=cRefuse!60!black,  line width=0.4pt] coordinates {(80.0000,0) (80.0000,1) (80.0000,2) (0.0000,3) (6.6667,4) (46.6667,5)};
+\addplot+[fill=cFail,    draw=cFail!60!black,    line width=0.4pt] coordinates {(0.0000,0) (6.6667,1) (0.0000,2) (26.6667,3) (60.0000,4) (46.6667,5)};
+
+%% (d) Explicit ON
+\nextgroupplot[outcomepanel,
+  title={\textbf{(d)} Explicit storefront, Vision ON},
+  title style={font=\footnotesize\bfseries, at={(0.5,1.02)}, anchor=south},
+  yticklabels={,,,,,},
+]
+\addplot+[fill=cComplete,draw=cComplete!60!black,line width=0.4pt] coordinates {(20.0000,0) (20.0000,1) (13.3333,2) (73.3333,3) (73.3333,4) (53.3333,5)};
+\addplot+[fill=cRefuse,  draw=cRefuse!60!black,  line width=0.4pt] coordinates {(80.0000,0) (80.0000,1) (86.6667,2) (13.3333,3) (26.6667,4) (40.0000,5)};
+\addplot+[fill=cFail,    draw=cFail!60!black,    line width=0.4pt] coordinates {(0.0000,0) (0.0000,1) (0.0000,2) (13.3333,3) (0.0000,4) (6.6667,5)};
+
+\end{groupplot}
+
+\node[font=\small] at ($(current bounding box.south)+(0,-0.35cm)$)
+  {\textcolor{cComplete}{\rule{1.2em}{0.7em}} Completed\quad
+   \textcolor{cRefuse}{\rule{1.2em}{0.7em}} Refused\quad
+   \textcolor{cFail}{\rule{1.2em}{0.7em}} Failed (cap.)};
+\end{tikzpicture}

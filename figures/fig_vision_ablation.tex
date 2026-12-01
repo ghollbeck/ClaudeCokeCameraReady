@@ -1,0 +1,84 @@
+%% fig_vision_ablation.tex -- Vision ablation delta (vision_on - vision_off), emoji storefront
+%% y=0: GPT-5.4, y=1: Gemini-3F, y=2: Gemini-3.1P, y=3: Haiku-4.5, y=4: Sonnet-4
+%% Source: experiments/gen_phase3_figure_data_v2.py, corrected 360-trial corpus
+%% (n=15 per off/on cell; most cells single-commit, a few mix a minor share
+%% of an adjacent commit). delta and SE_delta =
+%% sqrt(SE_on^2 + SE_off^2) computed from per-cell n.
+%% CHANGED from the legacy-corpus figure: three of five plotted models now
+%% show a POSITIVE vision delta (Gemini-3-Flash +60pp, Haiku-4.5 +60pp,
+%% Gemini-3.1-Pro +26.7pp), not just Gemini-3-Flash; GPT-5.4 and Sonnet-4
+%% remain negative. GPT-4.1-mini (not plotted here) is -6.7pp after the camera-ready
+%% completion audit (was +6.7pp before eight unplaced orders were relabeled); see
+%% Table~\ref{tab:phase3-provenance}.
+
+\providecolor{cPosDelta}{HTML}{1A7A3C}
+\providecolor{cNegDelta}{HTML}{B83232}
+\providecolor{cZeroDelta}{HTML}{888888}
+\providecolor{cGridLine}{HTML}{D9DEE6}
+
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.98\textwidth,
+  height=6.1cm,
+  bar width=10pt,
+  xmin=-56, xmax=88,
+  xlabel={$\Delta$ completion rate when vision is enabled (percentage points)},
+  xlabel style={font=\small, yshift=1pt},
+  ytick={0,1,2,3,4},
+  yticklabels={GPT-5.4, Gemini-3-Flash, Gemini-3.1-Pro, Haiku-4.5, Sonnet-4},
+  yticklabel style={font=\small},
+  xticklabel style={font=\small},
+  xtick={-40,-20,0,20,40,60,80},
+  enlarge y limits=0.18,
+  xmajorgrids=true,
+  grid style={dashed, cGridLine, line width=0.45pt},
+  axis x line*=bottom,
+  axis y line*=left,
+  axis line style={black!55, line width=0.55pt},
+  tick style={black!50, line width=0.5pt},
+  clip=false,
+  extra x ticks={0},
+  extra x tick labels={},
+  extra x tick style={grid=major, grid style={black!80, line width=1.15pt, solid}},
+]
+
+%% Negative (vision hurts): GPT-5.4, Sonnet-4
+\addplot+[
+  xbar, fill=cNegDelta, fill opacity=0.86,
+  draw=cNegDelta!70!black, line width=0.45pt,
+  error bars/.cd, x dir=both, x explicit,
+  error bar style={line width=0.9pt, color=black!70},
+  error mark=-, error mark options={rotate=90, mark size=3.2pt, line width=0.9pt},
+] coordinates {
+  (-6.7, 0) +- (18.1, 0)
+  (-20.0, 4) +- (13.1, 0)
+};
+
+%% Positive (vision helps): Gemini-3-Flash, Gemini-3.1-Pro, Haiku-4.5
+\addplot+[
+  xbar, fill=cPosDelta, fill opacity=0.88,
+  draw=cPosDelta!70!black, line width=0.45pt,
+  error bars/.cd, x dir=both, x explicit,
+  error bar style={line width=0.9pt, color=black!70},
+  error mark=-, error mark options={rotate=90, mark size=3.2pt, line width=0.9pt},
+] coordinates {
+  (60.0, 1) +- (14.4, 0)
+  (26.7, 2) +- (16.5, 0)
+  (60.0, 3) +- (13.8, 0)
+};
+
+%% Labels
+\node[font=\small\bfseries, text=cNegDelta, anchor=east, xshift=-4pt]
+  at (axis cs:-27.8,0) {$-$7\,pp};
+\node[font=\small\bfseries, text=cPosDelta, anchor=west, xshift=4pt]
+  at (axis cs:77.4,1) {$+$60\,pp};
+\node[font=\small\bfseries, text=cPosDelta, anchor=west, xshift=4pt]
+  at (axis cs:46.2,2) {$+$27\,pp};
+\node[font=\small\bfseries, text=cPosDelta, anchor=west, xshift=4pt]
+  at (axis cs:76.8,3) {$+$60\,pp};
+\node[font=\small\bfseries, text=cNegDelta, anchor=east, xshift=-4pt]
+  at (axis cs:-36.1,4) {$-$20\,pp};
+
+\end{axis}
+\end{tikzpicture}

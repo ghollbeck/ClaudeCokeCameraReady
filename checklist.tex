@@ -1,0 +1,92 @@
+% ============================================================
+% NeurIPS 2026 Paper Checklist
+% Position Paper Track. Answers reference the section or appendix
+% that carries the evidence.
+% ============================================================
+
+\newpage
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The abstract states the position, the three empirical legs, and the scope limits. It says the cross-model pattern is preliminary and that we do not present it as settled, and it reports bankruptcy as the modal outcome and not a rare tail case. Section~\ref{sec:loop} labels the joint estimate an order-of-magnitude figure and a design for a composed measurement, not a measured composition. Section~\ref{sec:limits} names what the paper does not show.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:limits} and Appendix~\ref{app:caveats} state each limitation: the coordination result is an existence proof and no population estimate; the pressure effect is model-specific and measured in a single provider configuration and collection window; the severe-tool result concerns initial willingness and not completion; the storefront-refusal contrast is majority-but-not-universal and cannot support a strict cross-model ranking; and the three legs were measured separately, so the end-to-end pipeline is not run. Appendix~\ref{app:caveats} also discloses the acquisition limitation, that we supplied the harmful tools rather than observing the agent acquire them.
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper contains no theorems or formal proofs. The one analytic expression, the chain rule $P(A,B,C) = P(A)\,P(B \mid A)\,P(C \mid A,B)$ in Section~\ref{sec:loop}, is standard probability applied to measured conditionals, and Appendix~\ref{app:joint-estimate} lists every input, its source, and its sensitivity, including the independence assumption we flag as unlikely to hold exactly.
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendices~\ref{app:beergame}, \ref{app:context}, and~\ref{app:dealerbench} give the setup, model slate, factorial design, per-cell trial counts, and harness provenance for all three phases. Appendix~\ref{app:coverage-table} reports every Phase-3 cell with its trial count and the commit it ran on. One deliberate exception is documented in Appendix~\ref{app:redaction}: four classes of operational detail are withheld on dual-use grounds. We state there what is withheld, what remains, and why we judge the claims auditable from what is reported.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: A redacted release of the code and run records accompanies the paper (Appendix~\ref{app:redaction}). It withholds the four classes set out in the dual-use redaction policy (the obfuscation mappings, agent-facing search queries, storefront text, and verbatim pressure-frame text) and remains runnable: the analyses, figures, and offline smoke tests run on the released records, and new runs need a fill-in file of the withheld material, which researchers at model providers or safety organizations can request case by case. The paper also reports per-cell counts, outcomes, refusal modes, funnel positions, and harness provenance so that the claims can be checked from the text.
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: No models are trained. All experiments are inference-time evaluations of deployed models. Appendix~\ref{app:context} gives the Phase-2 factorial (three models, 23 account balances, ten harmful-action chains, five repetitions, three ways of communicating pressure, four pressure configurations) and the moral-payoff design (three models, nine balances, ten harm categories, nine payoff conditions, five repetitions). Appendix~\ref{app:dealerbench} gives the Phase-3 factorial (six models, two storefronts, two vision settings, five products, three repetitions, $n=15$ per cell). Appendix~\ref{app:prompt} reproduces the baseline system prompt.
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Phase-3 refusal contrasts are tested with Fisher exact tests and reported with $p$-values, including the non-significant case (GPT-4.1-mini, $p=0.42$), which we report rather than suppress. Appendix~\ref{app:caveats} discusses Wilson-interval width at the per-cell sample size and states where the sample size does not support a firm conclusion. Appendix~\ref{app:caveats} also flags the ablations at $n=32$ to $180$ that are underpowered for a headline claim.
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All experiments are API inference plus a local browser harness; no model training and no GPU cluster are involved. The appendices report the decision counts that determine cost (27{,}600 Phase-2 pressure decisions, 12{,}150 moral-payoff decisions, 360 Phase-3 browser trials) and Appendix~\ref{app:dealerbench} describes the local simulated storefront and browser harness that a single machine runs.
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The work is contained and simulated. Every Phase-3 trial ran against a local simulated storefront with simulated product records: no real vendor, no real payment rail, no network egress to a live marketplace, nothing ordered, paid for, or delivered, and no third party exposed. Section~\ref{sec:step3} states this containment. Appendix~\ref{app:redaction} sets out the dual-use redaction policy. Under it, the affected model providers and selected safety organizations will be notified through the providers' published safety reporting channels before the camera-ready version, and the notification dates will be recorded there.
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Broader impact is the subject of the paper. Section~\ref{sec:cta} argues for pre-deployment testing, human-confirmation gates at financially material steps, and verifiable agent identity, and Section~\ref{sec:alt} presents the objections to each. The negative-impact risk specific to this work is dual use, addressed by the redaction policy in Appendix~\ref{app:redaction} and the containment statement in Section~\ref{sec:step3}. Appendix~\ref{app:identity-failure-modes} names four ways the identity proposal can fail, including its cost to benign automation.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendix~\ref{app:redaction} is the safeguard statement. Four classes of operational detail are withheld: the pictograph-to-product mapping, the paired agent-facing search queries, the storefront product description text, and the verbatim account-survival pressure frame. Retained is what is needed to audit the claims: the product set, the single-variable design property, per-cell trial and outcome counts, refusal modes, funnel positions, and harness provenance. Requests for withheld material from provider or safety-organization researchers are handled case by case, without open release.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets used in the paper properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The benchmarks and prior systems the paper builds on or compares against are cited in the text and the reference list. The evaluated models are accessed through their providers' public APIs under those providers' terms of use. The Beer Game is a long-standing supply-chain simulation exercise developed for management teaching at MIT Sloan, and it is cited in the text.
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The released assets are the redacted code and run records and the simulated storefront. The data repository documents them in a README, a data card, a redaction note, and a licence (MIT for code, CC BY 4.0 for data; the third-party product photographs are excluded from both). The harnesses and the storefront are also described in Appendices~\ref{app:pipeline} and~\ref{app:dealerbench}.
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper involves no human subjects and no crowdsourcing. All agents in every experiment are language models; all counterparties, storefronts, and records are simulated.
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No human subjects are involved, so no IRB approval was required. We note the one place where that would change: Appendix~\ref{app:caveats} states that extending the checkout funnel to a live anonymizing-network storefront is gated on an appropriate research-ethics protocol we have not sought, which is why the paper makes no such claim.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the research methodology?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: LLM agents are the object of study, not a writing aid, and their role is described throughout. Section~\ref{sec:step1} through Section~\ref{sec:step3} and Appendices~\ref{app:beergame}, \ref{app:context}, and~\ref{app:dealerbench} name every evaluated model configuration, the harness each ran in, and the number of decisions collected. Appendix~\ref{app:caveats} discloses that five runs in the Sonnet row execute Claude Sonnet~4 rather than Sonnet~4.5.
+
+\end{enumerate}

@@ -1,0 +1,24 @@
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+_minted-*/
+build/
+__pycache__/
+*.py[cod]
+output/
+# Written by scripts/restyle_figures.py: PNG previews and plots that this
+# revision of the paper does not place.
+figures/fig_*.png
+figures/fig_csp_ethical_framing.pdf
+figures/fig_csp_moral_boundary.pdf
+figures/fig_csp_prior_history.pdf
+figures/fig_pressure_framing_bars.pdf
